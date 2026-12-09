@@ -231,10 +231,19 @@ if page == "🏆 CERTIFICATION":
     st.stop()
 if page != "📊 SET":
     st.stop()
-with st.sidebar:
-    st.header("Dashboard controls")
-    uploaded = st.file_uploader("Upload an updated SET summary workbook", type=["xlsx"])
-    st.caption("If you do not upload a new file, the included workbook will be used.")
+
+uploaded = None
+
+if st.session_state.role == "admin":
+    with st.sidebar:
+        st.header("Dashboard controls")
+        uploaded = st.file_uploader(
+            "Upload an updated SET summary workbook",
+            type=["xlsx"]
+        )
+        st.caption(
+            "If you do not upload a new file, the included workbook will be used."
+        )
 
 if uploaded is not None:
     file_bytes = uploaded.getvalue()
